@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/aistudio/
 
-Sitemap: https://pathumsanjaya.me/sitemap.xml
+Sitemap: https://pathum-sanjaya-bandara.vercel.app/sitemap.xml

@@ -9,7 +9,7 @@ export default defineConfig(({mode}) => {
   const siteUrl = (
     env.VITE_SITE_URL ||
     process.env.VITE_SITE_URL ||
-    'https://pathumsanjaya.me'
+    'https://pathum-sanjaya-bandara.vercel.app'
   ).replace(/\/+$/, '');
 
   return {
