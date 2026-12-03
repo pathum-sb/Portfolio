@@ -253,7 +253,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative h-[100svh] min-h-[640px] max-h-[1040px] overflow-x-clip bg-[var(--bg)] lp-grid-overlay"
+      className="relative h-[100svh] min-h-[640px] max-h-[1040px] overflow-x-clip bg-[var(--bg)]"
     >
       {/* Full editorial monochrome portrait seamlessly blended on the right side (zero black box) */}
       <div
