@@ -1,0 +1,17 @@
+{
+  "name": "Pathum Sanjaya Bandara — Portfolio",
+  "short_name": "Pathum Sanjaya",
+  "description": "Pathum Sanjaya Bandara — Software Engineering Intern and Full-Stack Developer based in Colombo, Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090A",
+  "theme_color": "#09090A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
