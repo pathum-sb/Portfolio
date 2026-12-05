@@ -85,11 +85,11 @@ export function ExperienceSection({ onSelectProject }: ExperienceSectionProps) {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="lp-pad pt-[clamp(112px,13vw,200px)] pb-[clamp(64px,7vw,112px)] border-t border-[rgba(236,234,228,0.08)]"
+      className="lp-pad pt-[clamp(76px,7.5vw,108px)] pb-[clamp(64px,7vw,112px)] border-t border-[rgba(236,234,228,0.08)]"
     >
       <div className="lp-kick mb-12">
         <i aria-hidden="true" />
-        <b>05</b>
+        <b>04</b>
         <span id="experience-heading">Experience, education, honours &amp; credentials</span>
       </div>
 

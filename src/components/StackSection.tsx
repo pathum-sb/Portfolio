@@ -40,7 +40,7 @@ export function StackSection(_props: StackSectionProps) {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="lp-pad py-[clamp(112px,13vw,200px)] border-t border-[rgba(236,234,228,0.08)]"
+      className="lp-pad pt-[clamp(76px,7.5vw,108px)] pb-[clamp(112px,13vw,200px)] border-t border-[rgba(236,234,228,0.08)]"
     >
       <motion.div
         initial={prefersReduced ? false : { opacity: 0, y: 40 }}

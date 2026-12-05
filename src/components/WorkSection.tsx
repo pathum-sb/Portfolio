@@ -317,6 +317,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
 
       {/* Pinned vertical-to-horizontal editorial track on desktop (matching Leandro Puca's .pin + .track), vertical stack on mobile */}
       <div
+        id="projects"
         ref={pinOuterRef}
         style={isPinnedActive ? { height: `calc(100svh + ${scrollDist}px)` } : undefined}
       >

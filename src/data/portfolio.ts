@@ -1,5 +1,19 @@
 export type ProjectCategory = 'all' | 'production' | 'ai' | 'iot';
 
+export interface CaseStudySubsection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface CaseStudySection {
+  heading: string;
+  paragraphs?: string[];
+  bulletsHeading?: string;
+  bullets?: string[];
+  subsections?: CaseStudySubsection[];
+}
+
 export interface ProjectCaseStudy {
   id: string;
   index: string;
@@ -21,6 +35,12 @@ export interface ProjectCaseStudy {
   demoUrl?: string;
   disclaimer?: string;
   demoLabel?: string;
+  caseStudyTitle?: string;
+  caseStudyPeriod?: string;
+  caseStudyDeliveryScope?: string;
+  caseStudyStatus?: string;
+  caseStudySections?: CaseStudySection[];
+  caseStudySlug?: 'teddy-mobile' | 'clearfix-mobile' | 'coco-care' | 'altera' | 'smart-helmet';
   layoutSpan: 'wide' | 'feature' | 'compact';
   visualType: 'erp' | 'pos' | 'rag' | 'timeline' | 'iot';
 }
@@ -152,15 +172,111 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Cross-platform attendance bridge pairs a C# (.NET) kiosk token generator with a low-latency mobile web check-in flow.',
     ],
     technologies: [
-      'React',
-      'TypeScript',
+      'React 18',
+      'JavaScript',
+      'Vite',
+      'React Router',
       'Supabase',
       'PostgreSQL',
+      'Deno Edge Functions',
       'C# (.NET)',
-      'Row-Level Security',
-      'Tailwind CSS',
+      'RLS',
+      'RBAC',
+      'Chart.js',
+      'Jest',
     ],
-    disclaimer: 'Private client project — source code and live link cannot be publicly shared.',
+    caseStudySlug: 'teddy-mobile',
+    disclaimer:
+      'This is a privately commissioned client project. Source code and live application access are restricted to protect confidential business information.',
+    caseStudyTitle: 'TEDDY Mobile — Transforming Manual Retail Operations into a Digital ERP System',
+    caseStudyPeriod: 'March 2026 – Present',
+    caseStudyDeliveryScope: 'Independent, End-to-End Client Delivery',
+    caseStudyStatus: 'In Production · 5 Daily Staff',
+    caseStudySections: [
+      {
+        heading: 'Understanding the Business Problem',
+        paragraphs: [
+          'When I started working with TEDDY Mobile, a mobile phone retail business, my objective was not simply to develop a software application. It was to understand how the business operated, identify inefficiencies, and determine how technology could improve its daily operations.',
+          'The business relied heavily on paper-based processes to manage sales, inventory, warranties, employee attendance, and financial records. These manual workflows required significant administrative effort, reducing the time employees could dedicate to sales and customer service.',
+          'Before writing any code, I analysed the existing business processes and identified several key areas for improvement:',
+        ],
+        bullets: [
+          'Time-consuming manual billing and financial calculations.',
+          'Difficulty tracking individual mobile devices and their warranty histories.',
+          'Inefficient inventory verification and stock auditing.',
+          'Manual cash reconciliation and profit calculations.',
+          'Lack of an integrated employee attendance management system.',
+          'Excessive employee time spent on repetitive administrative tasks.',
+        ],
+      },
+      {
+        heading: 'Architecting the Solution',
+        paragraphs: [
+          'Rather than developing separate applications for each problem, I designed a centralised retail ERP system tailored to the operational requirements of the business.',
+          'My approach was to automate repetitive processes, establish a reliable central source of business data, and simplify daily workflows without introducing unnecessary complexity for employees.',
+          'The system was designed around the actual business processes rather than requiring the business to adapt to a generic software solution.',
+        ],
+      },
+      {
+        heading: 'Turning Business Problems into Engineering Solutions',
+        subsections: [
+          {
+            heading: 'Automated Billing and Financial Management',
+            paragraphs: [
+              'I developed an integrated billing and financial management workflow that automates transaction recording, profit calculations, and cash reconciliation.',
+              'By connecting sales, purchasing, and inventory data, the system reduces manual calculations and gives management better visibility into financial performance.',
+            ],
+          },
+          {
+            heading: 'IMEI-Based Inventory Management',
+            paragraphs: [
+              'Unlike conventional retail inventory, mobile phones require individual device tracking.',
+              'To address this, I implemented an IMEI-based serialized inventory system that connects each device to its purchase records, sales transactions, warranty history, and profit calculations.',
+              'I also introduced QR and barcode-based stock auditing to simplify physical inventory verification and improve traceability.',
+            ],
+          },
+          {
+            heading: 'Employee Attendance Automation',
+            paragraphs: [
+              'To improve workforce management, I developed a separate C# (.NET) attendance application integrated with a mobile web check-in and check-out system.',
+              'The solution uses rotating QR tokens, allowing employees to record attendance through their smartphones while reducing opportunities for QR code reuse.',
+            ],
+          },
+          {
+            heading: 'Security and Access Management',
+            paragraphs: [
+              'Since the system handles sensitive financial and operational data, security was incorporated into the architecture.',
+              'I implemented Supabase Authentication, PostgreSQL Row-Level Security (RLS), and Role-Based Access Control (RBAC) to enforce appropriate data access based on employee responsibilities.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Business Impact',
+        paragraphs: [
+          'The system has been operating in a live production environment since March 2026 and is used daily by five staff members.',
+          'The introduction of automated workflows reduced repetitive administrative responsibilities, allowing three employees to dedicate more of their time to sales and customer service.',
+        ],
+        bulletsHeading: 'Key outcomes:',
+        bullets: [
+          'Replaced paper-based workflows with a centralised digital platform.',
+          'Reduced repetitive administrative work.',
+          'Improved inventory traceability and stock auditing.',
+          'Automated billing, profit calculations, and cash reconciliation.',
+          'Improved visibility into business operations.',
+          'Automated employee attendance recording.',
+          'Enabled employees to focus more on revenue-generating activities.',
+        ],
+      },
+      {
+        heading: 'What I Learned',
+        paragraphs: [
+          'This project reinforced my belief that effective software engineering begins with understanding the problem rather than selecting the technology.',
+          'By analysing existing workflows, identifying operational bottlenecks, and translating business requirements into technical solutions, I was able to deliver a system that provides practical value beyond its technical capabilities.',
+          'For me, the success of this project is not measured by the number of features implemented or lines of code written, but by how effectively the software improves the way a real business operates.',
+        ],
+      },
+    ],
     layoutSpan: 'wide',
     visualType: 'erp',
   },
@@ -199,6 +315,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Row-Level Security',
     ],
     disclaimer: 'Private client project — source code and live link cannot be publicly shared.',
+    caseStudySlug: 'clearfix-mobile',
     layoutSpan: 'feature',
     visualType: 'pos',
   },
@@ -241,6 +358,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Supertest',
     ],
     repoUrl: 'https://github.com/pathum-sb/Coco-care',
+    demoUrl: 'https://d2qjqi3wenjlo5.cloudfront.net',
+    caseStudySlug: 'coco-care',
     layoutSpan: 'compact',
     visualType: 'rag',
   },
@@ -282,13 +401,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
     repoUrl: 'https://github.com/pathum-sb/altera',
     demoUrl: 'https://youtu.be/uXwTIhtESJk',
     demoLabel: 'Demo Video Available',
+    caseStudySlug: 'altera',
     layoutSpan: 'compact',
     visualType: 'timeline',
   },
   {
     id: 'smart-worker-helmet',
     index: '05',
-    title: 'Smart Construction Worker Helmet',
+    title: 'SmartGuard Helmet',
     subtitle: 'IoT-based worker safety monitoring system with ESP8266 firmware and live telemetry',
     category: 'iot',
     categoryLabel: 'IoT & Embedded',
@@ -325,6 +445,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     repoUrl: 'https://github.com/pathum-sb/Smart-Construction-Helmet',
     demoUrl: 'https://youtu.be/kC_5d1YtUyg',
     demoLabel: 'Demo Video Available',
+    caseStudySlug: 'smart-helmet',
     layoutSpan: 'feature',
     visualType: 'iot',
   },

@@ -90,7 +90,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="lp-pad pt-[clamp(112px,13vw,200px)] pb-[clamp(72px,8vw,120px)] border-t border-[rgba(236,234,228,0.08)]"
+      className="lp-pad pt-[clamp(76px,7.5vw,108px)] pb-[clamp(72px,8vw,120px)] border-t border-[rgba(236,234,228,0.08)]"
     >
       <div className="max-w-[960px]">
         <h2 id="about-heading" className="lp-kick mb-10">
@@ -129,8 +129,9 @@ export function AboutSection() {
 
       {/* 4-Column Giant Display Metrics matching Leandro Puca's .ab-stats */}
       <div
+        id="achievements"
         data-testid="about-stats-grid"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-[clamp(64px,8vw,120px)] pt-12 border-t border-[rgba(236,234,228,0.08)]"
+        className="scroll-mt-[26vh] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-[clamp(64px,8vw,120px)] pt-12 border-t border-[rgba(236,234,228,0.08)]"
       >
         {HERO_STATS.map((stat) => (
           <div key={stat.label} className="flex flex-col min-w-0">

@@ -251,6 +251,7 @@ export function Hero() {
 
   return (
     <section
+      id="home"
       ref={sectionRef}
       aria-label="Introduction"
       className="relative h-[100svh] min-h-[640px] max-h-[1040px] overflow-x-clip bg-[var(--bg)]"

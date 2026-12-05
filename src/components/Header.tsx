@@ -2,17 +2,19 @@ import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
 
 const NAV_ITEMS = [
-  { href: '#work', label: 'Work', index: '01' },
+  { href: '#home', label: 'Home', index: '01' },
   { href: '#about', label: 'About', index: '02' },
-  { href: '#stack', label: 'Stack', index: '03' },
-  { href: '#process', label: 'Process', index: '04' },
-  { href: '#experience', label: 'Experience', index: '05' },
-  { href: '#contact', label: 'Contact', index: '06' },
+  { href: '#achievements', label: 'Achievements', index: '03' },
+  { href: '#projects', label: 'Projects', index: '04' },
+  { href: '#stack', label: 'Stack', index: '05' },
+  { href: '#experience', label: 'Experience', index: '06' },
+  { href: '#contact', label: 'Contact', index: '07' },
 ];
 
 export function Header() {
   const [navState, setNavState] = useState<'top' | 'hide' | 'band'>('top');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('#home');
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -40,6 +42,26 @@ export function Header() {
       if (Math.abs(dy) > 6 || y < 80) {
         lastY = y;
       }
+
+      // Scroll-spy: highlight the section currently in view
+      const atBottom =
+        window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+      if (atBottom) {
+        setActiveSection('#contact');
+      } else {
+        const anchorY = window.innerHeight * 0.35;
+        let current = '#home';
+        for (const item of NAV_ITEMS) {
+          const el = document.querySelector(item.href);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= anchorY) {
+              current = item.href;
+            }
+          }
+        }
+        setActiveSection(current);
+      }
     };
 
     const onScroll = () => {
@@ -49,6 +71,7 @@ export function Header() {
       }
     };
 
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [menuOpen]);
@@ -96,17 +119,23 @@ export function Header() {
           aria-label="Primary navigation"
           className="hidden md:flex items-center justify-end gap-8 text-[15px] ml-auto"
         >
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              data-t={item.label}
-              aria-label={item.label}
-              className="lp-nav-link text-[var(--bone)]"
-            >
-              <span>{item.label}</span>
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.href;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                data-t={item.label}
+                aria-label={item.label}
+                aria-current={isActive ? 'location' : undefined}
+                className={`lp-nav-link ${
+                  isActive ? 'text-[var(--acid)]' : 'text-[var(--bone)]'
+                }`}
+              >
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
         </nav>
 
         <button
@@ -154,21 +183,29 @@ export function Header() {
 
           <nav aria-label="Mobile sections">
             <ol className="border-t border-[#222226]">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href} className="border-b border-[#222226]">
-                  <a
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="grid grid-cols-[36px_1fr_auto] items-center py-3 text-[var(--bone)] hover:text-[var(--acid)] transition-colors"
-                  >
-                    <span className="text-[13px] text-[var(--acid)] lp-font-mono">{item.index}</span>
-                    <span className="lp-disp text-[clamp(44px,12vw,60px)]">{item.label}</span>
-                    <span aria-hidden="true" className="text-[22px] text-[var(--acid)]">
-                      →
-                    </span>
-                  </a>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.href;
+                return (
+                  <li key={item.label} className="border-b border-[#222226]">
+                    <a
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`grid grid-cols-[36px_1fr_auto] items-center py-3 transition-colors ${
+                        isActive
+                          ? 'text-[var(--acid)]'
+                          : 'text-[var(--bone)] hover:text-[var(--acid)]'
+                      }`}
+                    >
+                      <span className="text-[13px] text-[var(--acid)] lp-font-mono">{item.index}</span>
+                      <span className="lp-disp text-[clamp(44px,12vw,60px)]">{item.label}</span>
+                      <span aria-hidden="true" className="text-[22px] text-[var(--acid)]">
+                        →
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ol>
           </nav>
 

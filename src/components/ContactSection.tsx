@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { SiteFooter } from './SiteFooter';
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -26,7 +27,7 @@ export function ContactSection() {
     >
       <div className="lp-kick mb-5">
         <i aria-hidden="true" />
-        <b>06</b>
+        <b>05</b>
         <span>Contact</span>
       </div>
 
@@ -94,10 +95,7 @@ export function ContactSection() {
         </div>
       </div>
 
-      <footer className="mt-[clamp(64px,8vw,120px)] pt-6 border-t border-[rgba(236,234,228,0.08)] flex flex-col sm:flex-row justify-between gap-3 text-[14px] text-[var(--smoke)]">
-        <span>© 2026 {PROFILE.fullName}</span>
-        <span>Colombo, Sri Lanka · University of Sri Jayewardenepura</span>
-      </footer>
+      <SiteFooter className="mt-[clamp(64px,8vw,120px)]" />
     </section>
   );
 }

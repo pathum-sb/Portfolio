@@ -500,6 +500,16 @@
   background-size: calc(100% / 12) 100%;
 }
 
+/* Case study editorial visual frame */
+.cs-frame {
+  box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.72);
+  transition: border-color 0.35s ease;
+}
+
+.cs-frame:hover {
+  border-color: rgba(236, 234, 228, 0.2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -511,7 +521,8 @@
   .lp-nav,
   .lp-card,
   .lp-card::before,
-  .lp-cursor {
+  .lp-cursor,
+  .cs-frame {
     transition: none !important;
   }
 }
